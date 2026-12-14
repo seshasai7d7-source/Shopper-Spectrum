@@ -4,7 +4,18 @@
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Web%20Application-red)
-![Status](https://img.shields.io/badge/Status-Core%20Implementation%20Complete-green)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+![Deployment](https://img.shields.io/badge/Deployment-Live-brightgreen)
+
+## 🌐 Live Demo
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://shopper-spectrum-analytic.streamlit.app/)
+
+**Live Application:** [Shopper Spectrum](https://shopper-spectrum-analytic.streamlit.app/)
+
+**GitHub Repository:** [Shopper-Spectrum](https://github.com/seshasai7d7-source/Shopper-Spectrum)
+
+Explore customer segmentation and product recommendations through the interactive Streamlit application. No local installation is required.
 
 ## 📖 Project Overview
 
@@ -12,7 +23,7 @@ Shopper Spectrum is an end-to-end machine learning project that analyzes custome
 
 The project combines RFM-based customer segmentation with item-based collaborative filtering to identify valuable customer groups and generate relevant product recommendations.
 
-It transforms raw transactional data into actionable business insights through exploratory data analysis, feature engineering, unsupervised machine learning, and an interactive Streamlit application.
+It transforms raw transactional data into actionable business insights through exploratory data analysis, feature engineering, unsupervised machine learning, and an interactive Streamlit application deployed on Streamlit Community Cloud.
 
 ## 📌 Project Highlights
 
@@ -28,6 +39,8 @@ It transforms raw transactional data into actionable business insights through e
 | Recommendations per product | 5 |
 | Optimized similarity artifact | 32.11 MiB |
 | Application framework | Streamlit |
+| Deployment platform | Streamlit Community Cloud |
+| Deployment status | Live |
 
 ## 🎯 Project Objectives
 
@@ -39,6 +52,7 @@ It transforms raw transactional data into actionable business insights through e
 - Develop an item-based collaborative filtering recommendation system.
 - Generate the top 5 similar product recommendations.
 - Build an interactive application for customer segmentation and product recommendations.
+- Deploy the application for public accessibility.
 
 ## 📊 Dataset
 
@@ -150,6 +164,14 @@ Transaction records are aggregated at the customer level to generate RFM feature
 
 The resulting dataset contains 4,338 customers and three numerical features.
 
+### RFM Statistics
+
+| Feature | Mean | Median |
+|---|---:|---:|
+| Recency | 92.54 | 51 |
+| Frequency | 4.27 | 2 |
+| Monetary | 2,048.69 | 668.57 |
+
 ### Feature Preprocessing
 
 Before applying K-Means clustering:
@@ -164,10 +186,12 @@ K-Means clustering is used to group customers based on similar purchasing behavi
 
 The model configuration includes:
 
-- Number of clusters: 4
-- Initialization: k-means++
-- Random state: 42
-- Number of initializations: 10
+| Parameter | Value |
+|---|---|
+| Number of clusters | 4 |
+| Initialization | k-means++ |
+| Random state | 42 |
+| Number of initializations | 10 |
 
 ### Model Evaluation
 
@@ -189,6 +213,8 @@ Although K=2 achieved the highest Silhouette Score, K=4 was selected based on th
 
 The selected configuration balances clustering quality with business interpretability.
 
+Silhouette Score measures clustering cohesion and separation rather than classification accuracy.
+
 ### Customer Segmentation Results
 
 | Customer Segment | Customers | Percentage |
@@ -208,6 +234,13 @@ The selected configuration balances clustering quality with business interpretab
 | Occasional | Customers with relatively infrequent purchases | Targeted promotions |
 | At-Risk | Customers with low recent purchasing activity | Reactivation and retention campaigns |
 
+### Business Insights
+
+- High-Value customers represent an important group for customer loyalty and retention strategies.
+- At-Risk customers represent the largest customer segment and provide an opportunity for reactivation campaigns.
+- Regular customers can be targeted through cross-selling and upselling strategies.
+- Occasional customers may benefit from targeted promotions designed to increase purchase frequency.
+
 ### Sample Prediction
 
 | Input Feature | Value |
@@ -223,6 +256,8 @@ The selected configuration balances clustering quality with business interpretab
 ### Item-Based Collaborative Filtering
 
 The recommendation system identifies products with similar customer purchasing patterns using item-based collaborative filtering.
+
+Unlike content-based recommendation systems, this approach uses historical customer-product interactions rather than product descriptions or attributes to calculate similarities.
 
 ### Recommendation Workflow
 
@@ -273,9 +308,9 @@ The product similarity matrix was optimized using float32 conversion and Joblib 
 | Optimized artifact size | 32.11 MiB |
 | Storage reduction | Approximately 68.7% |
 
-The optimization reduces storage requirements while preserving the tested recommendation results.
+The optimization reduces storage requirements, keeps the artifact below GitHub's individual file size limit, and preserves the tested recommendation results.
 
-## 🔄 Project Workflow
+## 🔄 Project Architecture and Workflow
 
 ```mermaid
 flowchart TD
@@ -291,7 +326,8 @@ flowchart TD
     H --> K[Saved Model Artifacts]
     J --> K
     K --> L[Streamlit Application]
-    L --> M[Customer and Product Insights]
+    L --> M[Streamlit Community Cloud]
+    M --> N[Customer and Product Insights]
 ```
 
 ## 🚀 Streamlit Application
@@ -319,6 +355,12 @@ The interactive Streamlit application provides a user-friendly interface for acc
 - Display the top 5 recommended products.
 - View product descriptions and cosine similarity scores.
 
+### Access the Application
+
+The application is publicly available at:
+
+https://shopper-spectrum-analytic.streamlit.app/
+
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
@@ -335,6 +377,7 @@ The interactive Streamlit application provides a user-friendly interface for acc
 | Web Application | Streamlit |
 | Development Environment | Jupyter Notebook, VS Code |
 | Version Control | Git, GitHub |
+| Cloud Deployment | Streamlit Community Cloud |
 
 ## 📁 Project Structure
 
@@ -390,7 +433,7 @@ Shopper-Spectrum/
 - Git
 - pip
 
-The application was developed and tested using Python 3.11.9.
+The application was developed and tested locally using Python 3.11.9.
 
 ### Step 1: Clone the Repository
 
@@ -458,9 +501,11 @@ To reproduce the data analysis and model training:
 
 The notebook contains the preprocessing, exploratory data analysis, RFM feature engineering, clustering, collaborative filtering, and model serialization workflows.
 
+The prepared dataset must match the records and schema used during the original analysis to reproduce the reported numerical results.
+
 ## 🧪 Testing and Validation
 
-The following checks were performed during development:
+The following checks were performed during development and deployment.
 
 | Test | Status |
 |---|---|
@@ -476,6 +521,86 @@ The following checks were performed during development:
 | Dependency compatibility check | Passed |
 | Fresh-environment dependency installation | Passed |
 | Fresh-environment Streamlit launch | Passed |
+| Streamlit Community Cloud deployment | Passed |
+| Deployed home page verification | Passed |
+| Deployed customer segmentation page | Passed |
+| Deployed customer segmentation prediction | Passed |
+| Deployed product recommendation page | Passed |
+| Deployed top 5 product recommendations | Passed |
+| Public application accessibility | Passed |
+| Cloud model artifact loading | Passed |
+
+### Customer Segmentation Test
+
+```bash
+python -c "from src.utils import predict_customer_segment; print(predict_customer_segment(30, 5, 2000))"
+```
+
+Expected output:
+
+```text
+Regular
+```
+
+### Product Recommendation Test
+
+```bash
+python -c "from src.utils import get_product_recommendations; print(get_product_recommendations('10002', top_n=5))"
+```
+
+Expected result: five recommended products with their stock codes, descriptions, and cosine similarity scores.
+
+### Python Syntax Validation
+
+```bash
+python -m compileall app.py src
+```
+
+### Dependency Validation
+
+```bash
+python -m pip check
+```
+
+Expected output:
+
+```text
+No broken requirements found.
+```
+
+## ☁️ Cloud Deployment
+
+The application is deployed using Streamlit Community Cloud and connected to the GitHub repository.
+
+### Deployment Configuration
+
+| Configuration | Value |
+|---|---|
+| Hosting platform | Streamlit Community Cloud |
+| Repository | seshasai7d7-source/Shopper-Spectrum |
+| Branch | main |
+| Application entry point | app.py |
+| Python version | 3.11 |
+| Database required | No |
+| API keys required | No |
+| Environment secrets required | No |
+| Application accessibility | Public |
+
+### Deployment Workflow
+
+```mermaid
+flowchart LR
+    A[Local Development] --> B[Git Commit]
+    B --> C[GitHub Repository]
+    C --> D[Streamlit Community Cloud]
+    D --> E[Dependency Installation]
+    E --> F[Model Artifact Loading]
+    F --> G[Live Application]
+```
+
+Both machine learning modules were manually tested after deployment to verify customer segmentation, product recommendations, and public accessibility.
+
+**Live Application:** [Launch Shopper Spectrum](https://shopper-spectrum-analytic.streamlit.app/)
 
 ## 💼 Business Applications
 
@@ -492,14 +617,36 @@ Potential applications include:
 - Data-driven promotional strategies.
 - Customer value analysis.
 
+## 🎓 Skills Demonstrated
+
+- Python programming.
+- Data cleaning and transformation.
+- Exploratory data analysis.
+- Data visualization.
+- Feature engineering.
+- RFM customer analysis.
+- Unsupervised machine learning.
+- K-Means clustering.
+- Model evaluation.
+- Collaborative filtering.
+- Cosine similarity.
+- Model serialization and optimization.
+- Streamlit application development.
+- Dependency management.
+- Git and GitHub version control.
+- Cloud application deployment.
+- Technical documentation.
+
 ## ⚠️ Project Limitations
 
 - Customer segmentation depends on historical transaction data.
 - K-Means requires a predefined number of clusters.
+- The selected four-cluster configuration prioritizes business interpretability over the highest observed Silhouette Score.
 - The recommendation system cannot recommend previously unseen products without updating the similarity matrix.
 - Recommendations are based on historical purchasing patterns rather than real-time customer activity.
 - Recommendation quality has been demonstrated through sample outputs, but offline ranking metrics such as Precision@K and Recall@K have not been evaluated.
 - The application is designed as a machine learning portfolio project rather than a production-ready e-commerce platform.
+- The free cloud hosting environment may require time to initialize the application after periods of inactivity.
 
 ## 🔮 Future Enhancements
 
@@ -511,33 +658,18 @@ Potential applications include:
 - Support automated model retraining.
 - Integrate real-time transaction data.
 - Develop REST API endpoints for model inference.
+- Implement customer lifetime value prediction.
+- Introduce additional automated testing.
 
-## 📌 Project Status
+**Deployment Platform:** Streamlit Community Cloud
 
-**Core Implementation Completed**
-
-- [x] Dataset exploration
-- [x] Data cleaning and preprocessing
-- [x] Exploratory data analysis
-- [x] RFM feature engineering
-- [x] K-Means customer segmentation
-- [x] Cluster evaluation
-- [x] Item-based collaborative filtering
-- [x] Product recommendation system
-- [x] Model artifact optimization
-- [x] Streamlit application development
-- [x] Local functionality testing
-- [x] GitHub repository integration
-- [x] Fresh-environment dependency verification
-- [x] Fresh-environment application launch
-- [ ] Cloud deployment
-- [ ] Final deployed application verification
+**Live Application:** https://shopper-spectrum-analytic.streamlit.app/
 
 ## 🙏 Acknowledgements
 
 - UCI Machine Learning Repository for the Online Retail II dataset.
 - Scikit-learn for machine learning algorithms and preprocessing tools.
-- Streamlit for the interactive application framework.
+- Streamlit for the interactive application framework and cloud hosting.
 - The Python open-source community.
 
 ## 👨‍💻 Author
@@ -546,4 +678,7 @@ Potential applications include:
 
 Computer Science and Engineering – Artificial Intelligence
 
-[GitHub](https://github.com/seshasai7d7-source) | [LinkedIn](https://linkedin.com/in/sesha-sai-kolla) | [Portfolio](https://kollaseshasai.vercel.app/)
+- [GitHub](https://github.com/seshasai7d7-source)
+- [LinkedIn](https://linkedin.com/in/sesha-sai-kolla)
+- [Personal Portfolio](https://kollaseshasai.vercel.app/)
+- [Live Project](https://shopper-spectrum-analytic.streamlit.app/)
